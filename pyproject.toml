@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scaffold-zpd-action"
+version = "0.1.0"
+description = "Repo-based Vygotsky ZPD analyzer and GitHub Action report generator"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{name = "SCaffold maintainers"}]
+license = {text = "MIT"}
+dependencies = ["PyYAML>=6.0"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Education",
+]
+
+[project.scripts]
+scaffold = "scaffold.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

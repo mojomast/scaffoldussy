@@ -1,0 +1,57 @@
+name: 'SCaffold ZPD Report'
+description: 'Analyze repository learning data and generate a Vygotsky Zone of Proximal Development Markdown report'
+author: 'mojomast'
+branding:
+  icon: activity
+  color: blue
+
+inputs:
+  input-dir:
+    description: 'Directory containing skills/tasks/sessions JSON or CSV files'
+    required: false
+    default: '.scaffold'
+  output:
+    description: 'Markdown report path to write'
+    required: false
+    default: 'SCAFFOLD-REPORT.md'
+  fade-after:
+    description: 'Consecutive successes before fading scaffold support'
+    required: false
+    default: '3'
+  internalization-threshold:
+    description: 'Independent successes needed to mark mastery'
+    required: false
+    default: '10'
+  max-plan:
+    description: 'Maximum number of next practice tasks in the report'
+    required: false
+    default: '5'
+
+outputs:
+  report-path:
+    description: 'Path to the generated Markdown report'
+    value: ${{ steps.scaffold.outputs.report-path }}
+  result:
+    description: 'Result status'
+    value: ${{ steps.scaffold.outputs.result }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Install SCaffold CLI
+      shell: bash
+      run: |
+        python3 -m pip install --upgrade pip
+        python3 -m pip install "${GITHUB_ACTION_PATH}"
+    - name: Run SCaffold analysis
+      id: scaffold
+      shell: bash
+      run: |
+        scaffold \
+          --input-dir "${{ inputs.input-dir }}" \
+          --output "${{ inputs.output }}" \
+          --fade-after "${{ inputs.fade-after }}" \
+          --internalization-threshold "${{ inputs.internalization-threshold }}" \
+          --max-plan "${{ inputs.max-plan }}"
+        echo "report-path=${{ inputs.output }}" >> "$GITHUB_OUTPUT"
+        echo "result=ok" >> "$GITHUB_OUTPUT"

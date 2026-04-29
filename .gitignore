@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local generated reports
+SCAFFOLD-REPORT.md
+scaffold-report.md
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.log
